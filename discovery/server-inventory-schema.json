@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OnPremServerInventory",
+  "type": "object",
+  "required": ["hostname", "os", "vcpu", "memory_gb", "storage_gb", "app_owner", "criticality", "migration_wave"],
+  "properties": {
+    "hostname": { "type": "string" },
+    "ip_address": { "type": "string" },
+    "os": { "type": "string" },
+    "vcpu": { "type": "integer", "minimum": 1 },
+    "memory_gb": { "type": "number", "minimum": 1 },
+    "storage_gb": { "type": "number", "minimum": 10 },
+    "avg_cpu_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "avg_mem_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "app_group": { "type": "string" },
+    "app_owner": { "type": "string" },
+    "criticality": { "type": "string", "enum": ["Tier-0", "Tier-1", "Tier-2", "Tier-3"] },
+    "recommended_6r": { "type": "string", "enum": ["Rehost", "Replatform", "Refactor", "Retire", "Retain"] },
+    "migration_wave": { "type": "string" }
+  }
+}

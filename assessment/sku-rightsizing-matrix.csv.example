@@ -1,0 +1,5 @@
+hostname,onprem_vcpu,onprem_ram_gb,p95_cpu_pct,p95_ram_pct,target_azure_sku,estimated_monthly_usd,ahb_eligible
+dc-app-web-01,8,32,24,42,Standard_D4s_v5,140.16,false
+dc-api-svc-01,8,16,38,55,Standard_D4s_v5,140.16,false
+dc-sql-core-01,16,64,54,72,Standard_E8ds_v5,456.25,true
+dc-ad-dc-01,4,16,15,35,Standard_B2ms,60.74,true

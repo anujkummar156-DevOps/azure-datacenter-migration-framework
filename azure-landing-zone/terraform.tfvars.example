@@ -1,0 +1,9 @@
+org_prefix  = "acme"
+environment = "prod"
+location    = "centralindia"
+
+tags = {
+  CostCenter = "CC-4100-CloudMig"
+  Owner      = "Cloud-Platform-Team"
+  Compliance = "SOC2-ISO27001"
+}

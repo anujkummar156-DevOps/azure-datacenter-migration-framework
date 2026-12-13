@@ -1,0 +1,12 @@
+// Audit top cross-server TCP dependencies prior to Migration Wave grouping
+VMConnection
+| where TimeGenerated > ago(14d)
+| where Direction == "outbound"
+| where DestinationPort !in (53, 123)
+| summarize
+    ConnectionCount = sum(LinksEstablished),
+    BytesSentMB = round(sum(BytesSent) / 1048576.0, 2),
+    BytesReceivedMB = round(sum(BytesReceived) / 1048576.0, 2)
+    by SourceIp, DestinationIp, DestinationPort, ProcessName
+| order by BytesSentMB desc
+| take 100
